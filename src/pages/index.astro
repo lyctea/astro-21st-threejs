@@ -10,6 +10,7 @@ import CircularGalleryDemo from '../components/CircularGalleryDemo';
 import BlogPostsDemo from '../components/BlogPostsDemo';
 import { PricingDemo } from '../components/PricingDemo';
 import Footer from '../components/ui/footer';
+import ThreeD from '../components/3d.astro';
 ---
 
 <html lang="en">
@@ -25,6 +26,7 @@ import Footer from '../components/ui/footer';
 	<body>
 		<Navigation client:load />
 		<main>
+			<ThreeD client:load />
 			<Hero client:load />
 			<ProblemSection client:load />
 			<BentoGalleryDemo client:load />

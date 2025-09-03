@@ -1,0 +1,138 @@
+---
+// Astro组件脚本部分
+---
+
+<div class="three-container">
+	<div id="three-container"></div>
+	<div id="three-info">
+		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - animation - keyframes<br/>
+		Model: <a href="https://artstation.com/artwork/1AGwX" target="_blank" rel="noopener">Littlest Tokyo</a> by
+		<a href="https://artstation.com/glenatron" target="_blank" rel="noopener">Glen Fox</a>, CC Attribution.
+	</div>
+</div>
+
+<style>
+	.three-container {
+		position: relative;
+		width: 100%;
+		height: 100vh;
+		background-color: #bfe3dd;
+		color: #000;
+	}
+
+	#three-info {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		z-index: 100;
+		font-family: Arial, sans-serif;
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	#three-info a {
+		color: #2983ff;
+		text-decoration: none;
+	}
+
+	#three-info a:hover {
+		text-decoration: underline;
+	}
+</style>
+
+<script type="importmap">
+{
+	"imports": {
+		"three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js",
+		"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"
+	}
+}
+</script>
+
+<script type="module">
+	import * as THREE from 'three';
+	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+	// 等待DOM加载完成后初始化Three.js场景
+	document.addEventListener('DOMContentLoaded', function() {
+		try {
+
+			let mixer = null;
+			const clock = new THREE.Clock();
+			const container = document.getElementById('three-container');
+			
+			if (!container) return;
+
+			const renderer = new THREE.WebGLRenderer({ antialias: true });
+			renderer.setPixelRatio(window.devicePixelRatio);
+			renderer.setSize(container.clientWidth || 800, container.clientHeight || 600);
+			container.appendChild(renderer.domElement);
+
+			const scene = new THREE.Scene();
+			scene.background = new THREE.Color(0xbfe3dd);
+
+			const camera = new THREE.PerspectiveCamera(
+				40, 
+				(container.clientWidth || 800) / (container.clientHeight || 600), 
+				1, 
+				100
+			);
+			camera.position.set(5, 2, 8);
+
+			const controls = new OrbitControls(camera, renderer.domElement);
+			controls.target.set(0, 0.5, 0);
+			controls.update();
+			controls.enablePan = false;
+			controls.enableDamping = true;
+
+			// 创建一个简单的几何体作为示例
+			const geometry = new THREE.BoxGeometry(1, 1, 1);
+			const material = new THREE.MeshStandardMaterial({ color: 0x00ff00 });
+			const cube = new THREE.Mesh(geometry, material);
+			scene.add(cube);
+
+			// 添加光源
+			const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+			scene.add(ambientLight);
+
+			const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+			directionalLight.position.set(10, 10, 5);
+			scene.add(directionalLight);
+
+			// 窗口大小调整处理
+			function handleResize() {
+				if (!container) return;
+				const width = container.clientWidth || 800;
+				const height = container.clientHeight || 600;
+				
+				camera.aspect = width / height;
+				camera.updateProjectionMatrix();
+				renderer.setSize(width, height);
+			}
+
+			window.addEventListener('resize', handleResize);
+
+			// 动画循环
+			function animate() {
+				requestAnimationFrame(animate);
+
+				const delta = clock.getDelta();
+
+				// 旋转立方体
+				cube.rotation.x += delta;
+				cube.rotation.y += delta * 0.5;
+
+				if (mixer) {
+					mixer.update(delta);
+				}
+
+				controls.update();
+				renderer.render(scene, camera);
+			}
+
+			animate();
+		} catch (error) {
+			console.error('Three.js初始化失败:', error);
+		}
+	});
+</script>
