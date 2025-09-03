@@ -14,32 +14,32 @@ export default function Hero() {
           </div>
           
           <Badge variant="secondary" className="mb-6">
-            智能规划器 • 口袋啦啦队
+            Focusaur App: Your Smart Planner, Your Pocket Cheerleader
           </Badge>
           
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-6xl">
-            Focusaur - 习惯你的方式，
+            Focusaur - Habits Your Way, 
             <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              掌控你的生活
+              Master Your Life
             </span>
           </h1>
           
           <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
-            从规划每一天到建立持久习惯，帮助你成为更好的自己。
+            From planning each day to building lasting habits, helping you become a better version of yourself.
           </p>
           
           <div className="mt-10 flex items-center justify-center gap-x-6">
             <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-              下载应用
+              Download App
             </Button>
             <Button variant="outline" size="lg">
-              了解更多
+              Learn More
             </Button>
           </div>
           
           {/* Social links */}
           <div className="mt-8 flex items-center justify-center gap-x-4">
-            <span className="text-sm text-gray-500 dark:text-gray-400">关注我们</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Follow Us</span>
             <Button variant="ghost" size="sm">
               Discord
             </Button>
