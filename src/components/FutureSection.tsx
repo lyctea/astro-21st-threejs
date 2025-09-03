@@ -8,10 +8,10 @@ export default function FutureSection() {
         <Card className="mx-auto max-w-2xl text-center bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 border-0 shadow-xl">
           <CardHeader className="pb-8">
             <CardTitle className="text-3xl font-bold text-gray-900 dark:text-white">
-              通过下一代时间管理提升你的专注力
+              Enhance Your Focus with Next-Gen Time Management
             </CardTitle>
             <CardDescription className="text-lg text-gray-600 dark:text-gray-300 mt-4">
-              从一个应用开始，未来你将感受到更多。
+              Start with one app, experience more in the future.
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
@@ -19,10 +19,10 @@ export default function FutureSection() {
               <div className="text-6xl">🚀</div>
               <div className="space-y-4">
                 <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-                  抢先体验
+                  Early Access
                 </Button>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  保持关注
+                  Stay Tuned
                 </p>
               </div>
             </div>

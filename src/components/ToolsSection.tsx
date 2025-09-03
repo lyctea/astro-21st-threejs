@@ -5,43 +5,43 @@ import { Badge } from "@/components/ui/badge"
 export default function ToolsSection() {
   const focusTests = [
     {
-      title: "注意力持续时间测试",
-      description: "评估你的专注能力",
+      title: "Attention Span Test",
+      description: "Assess your focus ability",
       icon: "🧠",
-      action: "开始测试"
+      action: "Start Test"
     },
     {
-      title: "屏幕时间检查器", 
-      description: "分析你的手机使用习惯",
+      title: "Screen Time Checker", 
+      description: "Analyze your phone usage habits",
       icon: "📊",
-      action: "开始测试"
+      action: "Start Test"
     }
   ]
 
   const tools = [
     {
-      title: "白噪音中心",
-      description: "提供专注环境的音频资源",
+      title: "White Noise Center",
+      description: "Audio resources for focused environments",
       icon: "🎵",
-      action: "立即尝试"
+      action: "Try Now"
     },
     {
-      title: "番茄钟计时器",
-      description: "帮助你进行时间管理", 
+      title: "Pomodoro Timer",
+      description: "Help you with time management", 
       icon: "🍅",
-      action: "立即尝试"
+      action: "Try Now"
     },
     {
-      title: "Focusaur 应用",
-      description: "核心产品，集成多种专注力管理工具",
+      title: "Focusaur App",
+      description: "Core product integrating multiple focus management tools",
       icon: "📱",
-      action: "立即下载"
+      action: "Download Now"
     },
     {
-      title: "专注游戏",
-      description: "通过游戏训练提升专注力",
+      title: "Focus Games",
+      description: "Improve focus through game training",
       icon: "🎮", 
-      action: "开始游戏"
+      action: "Start Game"
     }
   ]
 
@@ -50,10 +50,10 @@ export default function ToolsSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
-            发现你的专注力，建立更好的习惯
+            Discover Your Focus, Build Better Habits
           </h2>
           <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
-            检查你的专注力。追踪你的时间。保持专注。屏蔽干扰。
+            Check your focus. Track your time. Stay focused. Block distractions.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function ToolsSection() {
         <div className="mx-auto mt-16 max-w-2xl lg:max-w-none">
           <div className="text-center mb-12">
             <Badge variant="secondary" className="text-sm">
-              专注力测试
+              Focus Tests
             </Badge>
           </div>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -88,7 +88,7 @@ export default function ToolsSection() {
         <div className="mx-auto mt-24 max-w-2xl lg:max-w-none">
           <div className="text-center mb-12">
             <Badge variant="secondary" className="text-sm">
-              工具与解决方案
+              Tools & Solutions
             </Badge>
           </div>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 xl:grid-cols-4">

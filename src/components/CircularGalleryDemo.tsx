@@ -1,5 +1,6 @@
 import React from 'react';
-import { CircularGallery, GalleryItem } from '@/components/ui/circular-gallery';
+import { CircularGallery } from '@/components/ui/circular-gallery';
+import type { GalleryItem } from '@/components/ui/circular-gallery';
 
 const galleryData: GalleryItem[] = [
 	{

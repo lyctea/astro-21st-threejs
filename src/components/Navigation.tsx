@@ -13,26 +13,26 @@ export default function Navigation() {
           </a>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <a className="transition-colors hover:text-foreground/80 text-foreground" href="/">
-              首页
+              Home
             </a>
             <div className="relative group">
               <button className="transition-colors hover:text-foreground/80 text-foreground/60">
-                探索
+                Explore
               </button>
             </div>
             <div className="relative group">
               <button className="transition-colors hover:text-foreground/80 text-foreground/60">
-                专注工具
+                Focus Tools
               </button>
             </div>
             <a className="transition-colors hover:text-foreground/80 text-foreground/60" href="/about">
-              关于我们
+              About Us
             </a>
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
           <Button variant="outline" size="sm">
-            开始测试
+            Start Test
           </Button>
         </div>
       </div>
