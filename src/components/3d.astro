@@ -52,6 +52,9 @@
 <script type="module">
 	import * as THREE from 'three';
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+	import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+	import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+	import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 	// 等待DOM加载完成后初始化Three.js场景
 	document.addEventListener('DOMContentLoaded', function() {
@@ -68,8 +71,11 @@
 			renderer.setSize(container.clientWidth || 800, container.clientHeight || 600);
 			container.appendChild(renderer.domElement);
 
+			const pmremGenerator = new THREE.PMREMGenerator(renderer);
+
 			const scene = new THREE.Scene();
 			scene.background = new THREE.Color(0xbfe3dd);
+			scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
 
 			const camera = new THREE.PerspectiveCamera(
 				40, 
@@ -85,19 +91,54 @@
 			controls.enablePan = false;
 			controls.enableDamping = true;
 
-			// 创建一个简单的几何体作为示例
+			// 设置DRACO解码器
+			const dracoLoader = new DRACOLoader();
+			dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/libs/draco/');
+
+			// 创建GLTF加载器
+			const loader = new GLTFLoader();
+			loader.setDRACOLoader(dracoLoader);
+
+			// 创建一个占位符立方体（在模型加载期间显示）
 			const geometry = new THREE.BoxGeometry(1, 1, 1);
-			const material = new THREE.MeshStandardMaterial({ color: 0x00ff00 });
-			const cube = new THREE.Mesh(geometry, material);
-			scene.add(cube);
+			const material = new THREE.MeshStandardMaterial({ color: 0x00ff00, transparent: true, opacity: 0.5 });
+			const placeholder = new THREE.Mesh(geometry, material);
+			placeholder.position.set(0, 0.5, 0);
+			placeholder.name = 'placeholder';
+			scene.add(placeholder);
 
-			// 添加光源
-			const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
-			scene.add(ambientLight);
+			// 尝试加载GLTF模型
+			loader.load(
+				// 模型URL - 这里使用一个公开可用的示例模型
+				'https://threejs.org/examples/models/gltf/LittlestTokyo.glb',
+				function(gltf) {
+					console.log('模型加载成功');
+					
+					// 移除占位符
+					scene.remove(placeholder);
+					
+					// 添加模型到场景
+					const model = gltf.scene;
+					model.position.set(1, 1, 0);
+					model.scale.set(0.01, 0.01, 0.01);
+					scene.add(model);
 
-			const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-			directionalLight.position.set(10, 10, 5);
-			scene.add(directionalLight);
+					// 设置动画
+					if (gltf.animations && gltf.animations.length > 0) {
+						mixer = new THREE.AnimationMixer(model);
+						mixer.clipAction(gltf.animations[0]).play();
+					}
+				},
+				function(progress) {
+					console.log('加载进度:', (progress.loaded / progress.total * 100) + '%');
+				},
+				function(error) {
+					console.error('模型加载失败，使用占位符:', error);
+					// 如果模型加载失败，保持占位符并添加旋转动画
+					placeholder.material.opacity = 1.0;
+					placeholder.material.color.setHex(0xff6b6b);
+				}
+			);
 
 			// 窗口大小调整处理
 			function handleResize() {
@@ -118,10 +159,13 @@
 
 				const delta = clock.getDelta();
 
-				// 旋转立方体
-				cube.rotation.x += delta;
-				cube.rotation.y += delta * 0.5;
+				// 如果模型加载失败，旋转占位符立方体
+				if (scene.getObjectByName('placeholder')) {
+					placeholder.rotation.x += delta;
+					placeholder.rotation.y += delta * 0.5;
+				}
 
+				// 更新模型动画
 				if (mixer) {
 					mixer.update(delta);
 				}
